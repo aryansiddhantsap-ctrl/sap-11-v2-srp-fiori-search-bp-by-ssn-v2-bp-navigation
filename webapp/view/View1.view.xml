@@ -1,0 +1,48 @@
+<!-- <mvc:View controllerName="searchbyssn.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    </Page>
+</mvc:View> -->
+
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" controllerName="searchbyssn.controller.View1" displayBlock="true">
+<Page id="page" showHeader= "false" showNavButton="false" class="sapUiContentPadding">
+<content>
+<!--  ===================== Results =====================  -->
+<Table id="resultsTable" items="{results>/rows}" busy="{results>/busy}" busyIndicatorDelay="0" growing="true" growingThreshold="20" noDataText="{results>/noDataText}" mode="None" class="sapUiResponsiveMargin">
+<headerToolbar>
+<Toolbar id="resultsToolbar">
+<Title id="resultsTitle" text="Search Social Security Number" tooltip="Search results for Business Partner by Social Security Number" level="H2"/>
+<ToolbarSpacer id="resultsToolbarSpacer"/>
+<SearchField id="ssnSearchField" value="{results>/ssn}" placeholder="Enter 9 digits SSN" width="16rem" search="onSearch" liveChange="onSearchFieldLiveChange"/>
+</Toolbar>
+</headerToolbar>
+<columns>
+<Column id="colSsn">
+<Text id="colSsnText" text="Identification Number (SSN)"/>
+</Column>
+<Column id="colIdType" visible="false">
+<Text id="colIdTypeText" text="Identification Type"/>
+</Column>
+<Column id="colName">
+<Text id="colNameText" text="Name"/>
+</Column>
+<Column id="colBpId" >
+<Text id="colBpIdText" text="Business Partner ID"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem id="resultItem" type="Active" press="onRowPress">
+<cells>
+<ObjectIdentifier id="cellSsn" title="{results>ssn}"/>
+<Text id="cellIdType" text="{results>idType}"/>
+<Text id="cellName" text="{results>name}"/>
+<ObjectIdentifier id="cellBpId" title="{results>bpId}"  titleActive="true"
+    titlePress="onBpIdPress"/>
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+</content>
+</Page>
+</mvc:View>
